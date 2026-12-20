@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f4c81">
+  <title>Teste BAC Geografie (2022–2026) — Subiecte oficiale & Corectare după barem</title>
+  <meta name="description" content="Platformă completă cu toate subiectele oficiale de BAC la Geografie din 2022 până în 2026 (Subiectul I, II și III), cu hărți, grafice și corectare după baremul oficial.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Top Navbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div id="brand-home" class="brand">
+        <span class="brand-icon" aria-hidden="true">🌍</span>
+        <span class="brand-text">
+          <strong>BAC Geografie</strong>
+          <small>Arhivă interactivă 2022–2026</small>
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-ai-settings" class="btn btn-outline btn-sm" title="Configurează corectarea AI (Gemini / ChatGPT)">
+          🤖 Corectare AI
+        </button>
+        <button id="btn-random-exam" class="btn btn-outline btn-sm" title="Pornește un test ales aleatoriu">
+          🎲 Test aleatoriu
+        </button>
+        <button id="btn-theme" class="btn btn-icon" title="Comută tema luminoasă/întunecată" aria-label="Comută tema">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app-root" class="main-root">
+    <!-- Catalog View -->
+    <section id="view-catalog" class="container view-section">
+      <div class="hero">
+        <div class="hero-content">
+          <div class="hero-badge">Subiecte oficiale Ministerul Educației • 2022 – 2026</div>
+          <h1>Antrenează-te la Geografie exact ca la examenul de BAC</h1>
+          <p class="hero-sub">
+            Toate sesiunile și modelele oficiale (2026–2022) cu <strong>Subiectul I, II și III</strong>,
+            hărțile Europei și României, graficele originale și <strong>corectare completă după barem</strong> (cu notă finală și +10p din oficiu).
+          </p>
+        </div>
+        <div class="hero-stats" id="dashboard-stats">
+          <div class="stat-card">
+            <span class="stat-value" id="stat-total-exams">26</span>
+            <span class="stat-label">Teste oficiale</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-completed">0</span>
+            <span class="stat-label">Teste corectate</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-avg-grade">—</span>
+            <span class="stat-label">Media notelor</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-best-grade">—</span>
+            <span class="stat-label">Cea mai bună notă</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-bar">
+        <div class="filter-group" id="year-filters" role="group" aria-label="Filtrează după an">
+          <button class="chip active" data-year="all">Toți anii</button>
+          <button class="chip" data-year="2026">2026</button>
+          <button class="chip" data-year="2025">2025</button>
+          <button class="chip" data-year="2024">2024</button>
+          <button class="chip" data-year="2023">2023</button>
+          <button class="chip" data-year="2022">2022</button>
+        </div>
+        <div class="filter-right">
+          <select id="session-filter" class="select-input" aria-label="Filtrează după sesiune">
+            <option value="all">Toate sesiunile</option>
+            <option value="vară">Sesiunea de vară</option>
+            <option value="toamnă">Sesiunea de toamnă</option>
+            <option value="specială">Sesiunea specială</option>
+            <option value="simulare">Simulare</option>
+            <option value="model">Model oficial</option>
+          </select>
+          <button id="btn-reset-grades" class="btn btn-outline btn-sm hidden" type="button" title="Șterge toate notele și progresul salvat">
+            🗑️ Resetează notele
+          </button>
+        </div>
+      </div>
+
+      <!-- Exams Grid -->
+      <div id="exams-grid" class="exams-grid"></div>
+    </section>
+
+    <!-- Exam View -->
+    <section id="view-exam" class="view-section hidden">
+      <!-- Sticky Exam Header -->
+      <div class="exam-sticky-bar">
+        <div class="container exam-bar-inner">
+          <div class="exam-bar-left">
+            <button id="btn-back-catalog" class="btn btn-ghost btn-sm">← Toate testele</button>
+            <div class="exam-title-wrap">
+              <h2 id="exam-title">Geografie 2026</h2>
+              <span id="exam-subtitle" class="exam-subtitle">Sesiunea de vară • Varianta 3</span>
+            </div>
+          </div>
+
+          <div class="exam-bar-center">
+            <div class="subject-tabs" id="subject-tabs" role="tablist">
+              <button class="tab-btn active" data-tab="ALL">Toate (I–III)</button>
+              <button class="tab-btn" data-tab="I">Subiectul I</button>
+              <button class="tab-btn" data-tab="II">Subiectul II</button>
+              <button class="tab-btn" data-tab="III">Subiectul III</button>
+            </div>
+          </div>
+
+          <div class="exam-bar-right">
+            <div class="timer-pill" id="timer-pill" title="Timpul oficial de lucru: 3 ore">
+              <span id="timer-display">03:00:00</span>
+              <button id="btn-timer-toggle" class="timer-toggle" title="Pauză / Continuă cronometrul">⏸</button>
+            </div>
+            <span class="progress-pill" id="exam-progress-pill">0 / 0</span>
+            <button id="btn-submit-exam" class="btn btn-primary btn-sm">Corectează testul</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade Summary Banner (shown after grading) -->
+      <div id="grade-banner-container" class="container hidden"></div>
+
+      <!-- Exam Body -->
+      <div class="container exam-body">
+        <div class="exam-meta-bar">
+          <div class="exam-rules">
+            <span>• Toate subiectele sunt obligatorii. Se acordă <strong>10 puncte din oficiu</strong>.</span>
+            <span>• Timpul efectiv de lucru este de <strong>3 ore</strong>.</span>
+          </div>
+          <div class="exam-pdf-links">
+            <a id="link-pdf-subject" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-xs">📄 PDF Subiect oficial</a>
+            <a id="link-pdf-barem" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-xs hidden">✅ PDF Barem oficial</a>
+          </div>
+        </div>
+
+        <div id="exam-subjects-container"></div>
+
+        <!-- Bottom Action Footer -->
+        <div class="exam-footer-actions" id="exam-footer-actions">
+          <button id="btn-reset-exam" class="btn btn-outline">Resetează răspunsurile</button>
+          <button id="btn-submit-exam-bottom" class="btn btn-primary btn-lg">✅ Corectează testul și calculează nota</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Image Zoom Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Vizualizare hartă / grafic">
+    <div class="lightbox-toolbar">
+      <span id="lightbox-caption" class="lightbox-title">Hartă</span>
+      <div class="lightbox-controls">
+        <button id="lb-zoom-out" class="btn btn-sm btn-light" title="Micșorează">−</button>
+        <span id="lb-zoom-level" class="lb-zoom-level">100%</span>
+        <button id="lb-zoom-in" class="btn btn-sm btn-light" title="Mărește">+</button>
+        <button id="lb-zoom-reset" class="btn btn-sm btn-light" title="Resetează zoom">1:1</button>
+        <button id="lb-close" class="btn btn-sm btn-danger" title="Închide (Esc)">✕ Închide</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightbox-stage">
+      <img id="lightbox-img" src="" alt="Hartă sau grafic mărit">
+    </div>
+  </div>
+
+  <!-- AI Grading Settings Modal (Gemini / ChatGPT) -->
+  <div id="ai-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="ai-modal-title">🤖 Corectare semantică cu Gemini / ChatGPT</h3>
+        <button id="ai-modal-close" class="btn btn-ghost btn-sm" aria-label="Închide">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Conectează <strong>Google Gemini</strong> (are plan gratuit) sau <strong>ChatGPT (OpenAI)</strong> pentru ca răspunsurile scrise de mână (Subiectul I D–E, II D–E, III B–E) să fie corectate semantic ca de un profesor de geografie, pe baza baremului oficial.
+        </p>
+        <div class="modal-field">
+          <label for="ai-provider-select">Furnizor AI</label>
+          <select id="ai-provider-select" class="select-input" style="width:100%;">
+            <option value="gemini">Google Gemini (gemini-flash-lite-latest — gratuit în Google AI Studio)</option>
+            <option value="openai">ChatGPT / OpenAI (gpt-4o-mini)</option>
+          </select>
+        </div>
+        <div class="modal-field">
+          <label for="ai-key-input">Cheie API (salvată doar local în browserul tău)</label>
+          <input id="ai-key-input" type="password" class="text-input" placeholder="AQ... / AIza... (Gemini) sau sk-... (OpenAI)" autocomplete="off">
+          <small class="modal-hint" id="ai-key-hint">
+            Obții cheie gratuită Gemini de pe <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>, sau cheie OpenAI de pe <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">platform.openai.com/api-keys</a>.
+          </small>
+        </div>
+        <div id="ai-modal-status" class="modal-status hidden"></div>
+      </div>
+      <div class="modal-foot">
+        <button id="ai-btn-clear" class="btn btn-outline btn-sm" type="button">Dezactivează AI</button>
+        <div class="modal-foot-right">
+          <button id="ai-btn-test" class="btn btn-outline btn-sm" type="button">Testează cheia</button>
+          <button id="ai-btn-save" class="btn btn-primary btn-sm" type="button">Salvează</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Subiecte și bareme oficiale preluate din arhiva <a href="https://subiectebac.ro/geo/geo.html" target="_blank" rel="noopener">SubiecteBAC.ro</a> (Ministerul Educației, 2022–2026).</p>
+      <p>Progresul și notele tale sunt salvate local în browser.</p>
+    </div>
+  </footer>
+
+  <!-- Exam Data Files (2026 -> 2022) -->
+  <script src="data/exams_2026.js"></script>
+  <script src="data/exams_2025.js"></script>
+  <script src="data/exams_2024.js"></script>
+  <script src="data/exams_2023.js"></script>
+  <script src="data/exams_2022.js"></script>
+
+  <!-- App Logic -->
+  <script src="grader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
